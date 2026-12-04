@@ -48,6 +48,11 @@ func NewMCPServer(cfg ServerConfig) *mcp.Server {
 	tool := &mcp.Tool{
 		Name:        "gbrowse_url",
 		Description: "Generate a repository URL for a file/directory path, commit, or comparison in the current git repository.",
+		Annotations: &mcp.ToolAnnotations{
+			ReadOnlyHint:   true,
+			IdempotentHint: true,
+			OpenWorldHint:  new(false),
+		},
 	}
 
 	mcp.AddTool(s, tool, func(ctx context.Context, req *mcp.CallToolRequest, params URLToolParams) (*mcp.CallToolResult, URLToolResult, error) {
