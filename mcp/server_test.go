@@ -58,8 +58,13 @@ func TestMCPServer(t *testing.T) {
 	t.Run("list tools", func(t *testing.T) {
 		res, err := clientSession.ListTools(ctx, nil)
 		require.NoError(t, err)
-		assert.Len(t, res.Tools, 1)
+		require.Len(t, res.Tools, 1)
 		assert.Equal(t, "gbrowse_url", res.Tools[0].Name)
+		assert.Equal(t, &mcpsdk.ToolAnnotations{
+			ReadOnlyHint:   true,
+			IdempotentHint: true,
+			OpenWorldHint:  new(false),
+		}, res.Tools[0].Annotations)
 	})
 
 	t.Run("call tool mutually exclusive params returns error", func(t *testing.T) {
