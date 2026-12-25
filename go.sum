@@ -1,7 +1,7 @@
 github.com/berquerant/dataclass v0.7.1 h1:W6dN1gCbbrdcSNwvmdRqDxhHW3hbWHmv1XksaIqCzrg=
 github.com/berquerant/dataclass v0.7.1/go.mod h1:Yj53/Xx8zdMHyHyVLrGl/jAta2p7/FELDY2TIy4CBOU=
-github.com/berquerant/goconfig v0.3.0 h1:ZE06HPp8aoXcdaNBWr3YsnMokfl5BBV4J0OHha5E8E0=
-github.com/berquerant/goconfig v0.3.0/go.mod h1:4fY4lQ98iRSU8Rn4huI7334mlVS46rAHjrAVfonzGzs=
+github.com/berquerant/goconfig v0.6.1 h1:HrucKNzx2hAqyV6uNRL5+0dTWSQWrwwmmJSd+Cetct8=
+github.com/berquerant/goconfig v0.6.1/go.mod h1:vAy38hln7TVou23V74gIJD1EtC0zDlBDIdufvpZWdeg=
 github.com/golang-jwt/jwt/v5 v5.3.1 h1:kYf81DTWFe7t+1VvL7eS+jKFVWaUnK9cB1qbwn63YCY=
 github.com/golang-jwt/jwt/v5 v5.3.1/go.mod h1:fxCRLWMO43lRc8nhHWY6LGqRcf+1gQWArsqaEUEa5bE=
 github.com/google/go-cmdtest v0.4.1-0.20220921163831-55ab3332a786 h1:rcv+Ippz6RAtvaGgKxc+8FQIpxHgsF+HBzPyYL2cyVU=
