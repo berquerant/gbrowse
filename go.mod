@@ -8,7 +8,7 @@ require (
 )
 
 require (
-	github.com/berquerant/dataclass v0.4.0 // indirect
+	github.com/berquerant/dataclass v0.7.1 // indirect
 	github.com/berquerant/goconfig v0.3.0 // indirect
 	github.com/google/jsonschema-go v0.4.3 // indirect
 	github.com/segmentio/asm v1.1.3 // indirect
