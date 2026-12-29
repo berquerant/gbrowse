@@ -18,14 +18,6 @@ test:
 init:
 	$(GOMOD) tidy
 
-.PHONY: generate
-generate: clean-generated
-	go generate ./...
-
-.PHONY: clean-generated
-clean-generated:
-	find . -name "*_generated.go" -type f -delete
-
 .PHONY: vuln
 vuln:
 	go tool govulncheck ./...

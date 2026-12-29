@@ -8,8 +8,6 @@ import (
 	"github.com/berquerant/gbrowse/execx"
 )
 
-//go:generate go tool goconfig -field "GitCommand string" -option -output config_generated.go
-
 // Git is git runner.
 type Git interface {
 	DefaultBranch(ctx context.Context) (string, error)
@@ -23,18 +21,15 @@ type Git interface {
 }
 
 type gitImpl struct {
-	config *Config
+	gitCommand string
 }
 
-func New(opt ...ConfigOption) Git {
-	config := NewConfigBuilder().
-		GitCommand("git").
-		Build()
-	for _, f := range opt {
-		f(config)
+func New(gitCommand string) Git {
+	if gitCommand == "" {
+		gitCommand = "git"
 	}
 	return &gitImpl{
-		config: config,
+		gitCommand: gitCommand,
 	}
 }
 
@@ -88,5 +83,5 @@ func (g *gitImpl) CommitHash(ctx context.Context) (string, error) {
 }
 
 func (g *gitImpl) run(ctx context.Context, arg ...string) (string, error) {
-	return execx.Run(ctx, g.config.GitCommand.Get(), arg...)
+	return execx.Run(ctx, g.gitCommand, arg...)
 }
