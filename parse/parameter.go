@@ -6,31 +6,30 @@ import (
 	"strings"
 )
 
-//go:generate go tool dataclass -type "InternalTarget" -field "Path string|Linum int" -output parameter_dataclass_generated.go
-
 type Target struct {
-	value InternalTarget
+	path  string
+	linum int
 }
 
 func (t *Target) Path() string {
-	return t.value.Path()
+	return t.path
 }
 
 func (t *Target) Linum() (int, bool) {
-	v := t.value.Linum()
-	return v, v > 0
+	return t.linum, t.linum > 0
 }
 
 func (t *Target) String() string {
-	if t.value.Linum() < 1 {
-		return t.value.Path()
+	if t.linum < 1 {
+		return t.path
 	}
-	return fmt.Sprintf("%s:%d", t.value.Path(), t.value.Linum())
+	return fmt.Sprintf("%s:%d", t.path, t.linum)
 }
 
 func NewTarget(path string, linum int) *Target {
 	return &Target{
-		value: NewInternalTarget(path, linum),
+		path:  path,
+		linum: linum,
 	}
 }
 

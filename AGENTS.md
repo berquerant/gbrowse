@@ -104,12 +104,11 @@ make test
 
 ## Code Generation
 
-Two tools are used for code generation, managed via `go tool` directives in `go.mod`:
+A single tool is used for code generation, managed via `go tool` directives in `go.mod`:
 
 | Tool | Directive | Output |
 |------|-----------|--------|
 | `goconfig` | `//go:generate go tool goconfig ...` | `git/config_generated.go` — option builder for `git.Config` |
-| `dataclass` | `//go:generate go tool dataclass ...` | `parse/parameter_dataclass_generated.go` — `InternalTarget` value type |
 
 ```sh
 # Regenerate all generated files

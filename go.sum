@@ -1,5 +1,3 @@
-github.com/berquerant/dataclass v0.7.1 h1:W6dN1gCbbrdcSNwvmdRqDxhHW3hbWHmv1XksaIqCzrg=
-github.com/berquerant/dataclass v0.7.1/go.mod h1:Yj53/Xx8zdMHyHyVLrGl/jAta2p7/FELDY2TIy4CBOU=
 github.com/berquerant/goconfig v0.6.1 h1:HrucKNzx2hAqyV6uNRL5+0dTWSQWrwwmmJSd+Cetct8=
 github.com/berquerant/goconfig v0.6.1/go.mod h1:vAy38hln7TVou23V74gIJD1EtC0zDlBDIdufvpZWdeg=
 github.com/golang-jwt/jwt/v5 v5.3.1 h1:kYf81DTWFe7t+1VvL7eS+jKFVWaUnK9cB1qbwn63YCY=
