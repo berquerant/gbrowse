@@ -83,11 +83,7 @@ func runURLTool(ctx context.Context, cfg ServerConfig, params URLToolParams) (UR
 		return URLToolResult{}, fmt.Errorf("commit and compare cannot be used together")
 	}
 
-	gitCmdName := cfg.GitCommand
-	if gitCmdName == "" {
-		gitCmdName = "git"
-	}
-	gitCommand := git.New(git.WithGitCommand(gitCmdName))
+	gitCommand := git.New(cfg.GitCommand)
 
 	var (
 		targetURL string

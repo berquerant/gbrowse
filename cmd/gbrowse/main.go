@@ -123,7 +123,7 @@ func run(ctx context.Context, args *args) exitCode {
 	ctx, stop := signal.NotifyContext(ctx, os.Interrupt)
 	defer stop()
 
-	gitCommand := git.New(git.WithGitCommand(args.envConfig.Git))
+	gitCommand := git.New(args.envConfig.Git)
 
 	var (
 		targetURL string

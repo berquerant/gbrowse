@@ -8,7 +8,6 @@ require (
 )
 
 require (
-	github.com/berquerant/goconfig v0.6.1 // indirect
 	github.com/google/jsonschema-go v0.4.3 // indirect
 	github.com/segmentio/asm v1.1.3 // indirect
 	github.com/segmentio/encoding v0.5.4 // indirect
@@ -24,7 +23,4 @@ require (
 	golang.org/x/vuln v1.11.0 // indirect
 )
 
-tool (
-	github.com/berquerant/goconfig
-	golang.org/x/vuln/cmd/govulncheck
-)
+tool golang.org/x/vuln/cmd/govulncheck

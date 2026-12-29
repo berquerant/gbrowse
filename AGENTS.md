@@ -102,28 +102,6 @@ make test
 
 ---
 
-## Code Generation
-
-A single tool is used for code generation, managed via `go tool` directives in `go.mod`:
-
-| Tool | Directive | Output |
-|------|-----------|--------|
-| `goconfig` | `//go:generate go tool goconfig ...` | `git/config_generated.go` — option builder for `git.Config` |
-
-```sh
-# Regenerate all generated files
-make generate
-
-# Remove all generated files
-make clean-generated
-# Equivalent: find . -name "*_generated.go" -type f -delete
-```
-
-> **Never edit `*_generated.go` files by hand.** Run `make generate` after changing the
-> `//go:generate` directive or its arguments.
-
----
-
 ## Environment Variables
 
 ### `gbrowse`
@@ -153,15 +131,14 @@ make vuln
 ## Development Guidelines
 
 1. **Read before writing.** Explore relevant packages (`git`, `urlx`, `parse`) before modifying URL-building logic.
-2. **Keep generated files clean.** Do not edit `*_generated.go` files; regenerate them with `make generate` instead.
-3. **Tests use the mock git binary.** When adding new `git.Git` interface methods, also add the corresponding field to `cmd/gbrowse-git/main.go`'s `config` struct and `intoMappingTuples()`.
-4. **Platform-specific code lives in `browse/`.** Use `_darwin.go` / `_linux.go` / `_windows.go` build-tag files; do not use `//go:build` guards in a single file.
-5. **Logger via context.** Always propagate the logger through `ctx` using `ctxlog.With` / `ctxlog.From`; do not create package-level loggers.
-6. **Run tests before committing.**
+2. **Tests use the mock git binary.** When adding new `git.Git` interface methods, also add the corresponding field to `cmd/gbrowse-git/main.go`'s `config` struct and `intoMappingTuples()`.
+3. **Platform-specific code lives in `browse/`.** Use `_darwin.go` / `_linux.go` / `_windows.go` build-tag files; do not use `//go:build` guards in a single file.
+4. **Logger via context.** Always propagate the logger through `ctx` using `ctxlog.With` / `ctxlog.From`; do not create package-level loggers.
+5. **Run tests before committing.**
 
    ```sh
    make vet && make test
    ```
 
-7. **URL format.** The generated blob URL follows:
+6. **URL format.** The generated blob URL follows:
    `<remote_origin_url>/blob/<commit_hash>/<show_prefix><relative_path>[#L<linum>]`
